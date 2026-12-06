@@ -1,6 +1,15 @@
 name: Career Tracker Pages
 on:
   workflow_dispatch:
+    inputs:
+      supabase_url:
+        description: Public Supabase project URL
+        type: string
+        required: false
+      supabase_publishable_key:
+        description: Supabase publishable key for the browser
+        type: string
+        required: false
 permissions:
   contents: read
   pages: write
@@ -31,8 +40,8 @@ jobs:
           cp dist/index.html dist/404.html
         env:
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}/
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_URL: ${{ inputs.supabase_url || vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ inputs.supabase_publishable_key || vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: career-tracker/dist

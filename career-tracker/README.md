@@ -55,7 +55,7 @@ npx playwright install chromium
 
 ## GitHub Pages 배포 준비
 
-저장소의 **Settings → Pages → Build and deployment**에서 소스를 **GitHub Actions**로 선택합니다. **Settings → Secrets and variables → Actions → Variables**에 `VITE_SUPABASE_URL`과 공개 `VITE_SUPABASE_PUBLISHABLE_KEY`를 등록합니다. 목적지 URL을 Supabase에 등록한 후 배포할 때 **Career Tracker Pages** 워크플로를 수동 실행합니다.
+저장소의 **Settings → Pages → Build and deployment**에서 소스를 **GitHub Actions**로 선택합니다. **Settings → Secrets and variables → Actions → Variables**에 `VITE_SUPABASE_URL`과 공개 `VITE_SUPABASE_PUBLISHABLE_KEY`를 등록할 수 있습니다. 목적지 URL을 Supabase에 등록한 후 **Career Tracker Pages** 워크플로를 수동 실행합니다. 저장소 변수가 설정되어 있지 않으면 실행 화면에서 `supabase_url`과 `supabase_publishable_key`에 공개 설정을 직접 입력합니다.
 
 워크플로는 저장소 하위 경로를 Vite에 전달하며 `career-tracker/dist/`만 게시합니다. 지원 상세 주소는 `#/applications/<ID>`로 유지하므로 새로고침 시에도 동일한 HTML에서 열립니다. 비밀번호 재설정은 배포 폴더 안의 `reset-password/` 페이지에서 처리합니다. 원본 시트, 백업, 개인 기록은 프로젝트나 배포 파일에 포함하지 않습니다.
 
