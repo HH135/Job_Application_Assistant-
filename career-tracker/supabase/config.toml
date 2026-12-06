@@ -1,0 +1,28 @@
+project_id = "career-tracker"
+[api]
+port = 54321
+[db]
+port = 54322
+major_version = 17
+[db.seed]
+enabled = false
+[studio]
+enabled = false
+[inbucket]
+enabled = true
+port = 54324
+[storage]
+enabled = false
+[realtime]
+enabled = false
+[analytics]
+enabled = false
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/reset-password/", "http://localhost:4173/career-tracker/reset-password/", "http://localhost:5173/career-tracker/reset-password/"]
+enable_signup = false
+enable_anonymous_sign_ins = false
+[auth.email]
+# The CLI uses this flag to enable email login. [auth].enable_signup blocks public signup.
+enable_signup = true
+enable_confirmations = false
